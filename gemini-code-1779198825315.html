@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Energy App - Power Your Future</title>
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --primary-solar: #FFD700;
+            --primary-glow: #ffeb3b;
+            --bg-deep-navy: #0A0F24;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-glass: rgba(10, 15, 36, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --accent-green: #10B981;
+            --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-sans);
+            background-color: var(--bg-deep-navy);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            line-height: 1.6;
+            background: radial-gradient(circle at 80% 20%, #1e2245 0%, var(--bg-deep-navy) 60%);
+        }
+
+        section {
+            padding: 100px 5% 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            color: var(--primary-solar);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        /* --- GLASSMORPHISM REUSABLE STYLE --- */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 30px;
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 215, 0, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        /* --- UTILITIES & BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-solar), #FFA500);
+            color: #0A0F24;
+            border: none;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--primary-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-main);
+        }
+
+        /* --- SCROLL ANIMATION CLASSES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary-solar);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-solar);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition-smooth);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary-solar), #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 540px;
+        }
+
+        /* Pure CSS Animated Solar Illustration */
+        .hero-illustration {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 450px;
+        }
+
+        .solar-system {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sun {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, var(--primary-glow) 30%, #FFA500 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.6);
+            animation: pulse 4s infinite alternate ease-in-out;
+            position: absolute;
+            z-index: 2;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .orbit-1 { width: 200px; height: 200px; animation-duration: 15s; }
+        .orbit-2 { width: 320px; height: 320px; animation-duration: 25s; }
+
+        .panel-node {
+            position: absolute;
+            top: -15px;
+            left: calc(50% - 25px);
+            width: 50px;
+            height: 30px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            border: 1px solid var(--primary-solar);
+            border-radius: 4px;
+            transform: rotate(15deg);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .panel-node::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; width: 1px; height: 100%;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .ray-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-solar);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: float-ray 3s infinite linear;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(255, 215, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--primary-solar);
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- ENERGY DASHBOARD SECTION --- */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .db-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .db-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .db-card-header {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .db-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-solar), #FFA500);
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .chart-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Pure CSS Circular Chart */
+        .circle-chart {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-solar) 0% 78%, rgba(255,255,255,0.05) 78% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 0 30px rgba(255,215,0,0.1);
+        }
+
+        .circle-chart::before {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            background: #0D132A;
+            border-radius: 50%;
+        }
+
+        .circle-chart-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+        }
+
+        .legend-item { display: flex; align-items: center; gap: 8px;}
+        .legend-dot { width: 10px; height: 10px; border-radius: 50%;}
+
+        /* --- SOLAR CALCULATOR SECTION --- */
+        .calc-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .calc-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-glass);
+            padding: 14px 20px;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-solar);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 15px rgba(255,215,0,0.1);
+        }
+
+        .calc-results {
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .result-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .result-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary-solar);
+            font-weight: 700;
+        }
+
+        /* --- BENEFITS SECTION --- */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 40px 25px;
+        }
+
+        .benefit-card .b-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* --- INSTALLATION PROCESS SECTION --- */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--border-glass) 15%, var(--border-glass) 85%, transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; text-align: left; }
+
+        .timeline-dot {
+            position: absolute;
+            top: 35px;
+            width: 16px;
+            height: 16px;
+            background: var(--bg-deep-navy);
+            border: 3px solid var(--primary-solar);
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot { right: -8px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -8px; }
+
+        .timeline-step {
+            font-size: 0.8rem;
+            color: var(--primary-solar);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stars { color: var(--primary-solar); margin-bottom: 15px; }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid var(--border-glass);
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.01);
+            transition: var(--transition-smooth);
+        }
+
+        .faq-header {
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-header h3 { font-size: 1.1rem; font-weight: 600; }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(0,0,0,0.1);
+        }
+
+        .faq-body p { padding: 0 30px 22px 30px; color: var(--text-muted); }
+
+        .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--primary-solar); }
+        .faq-item.open { border-color: rgba(255, 215, 0, 0.2); }
+
+        /* --- CONTACT SECTION --- */
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-form textarea {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-glass);
+            padding: 14px 20px;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            min-height: 150px;
+            resize: vertical;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-solar);
+            box-shadow: 0 0 15px rgba(255,215,0,0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-glass);
+            padding: 60px 5% 30px 5%;
+            background: #060919;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p { color: var(--text-muted); margin-top: 15px; max-width: 320px; }
+        .footer-links h4 { margin-bottom: 20px; font-size: 1.1rem;}
+        .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: var(--transition-smooth); }
+        .footer-links a:hover { color: var(--primary-solar); }
+
+        .social-box { display: flex; gap: 15px; margin-top: 20px; }
+        .social-icon {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid var(--border-glass);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); text-decoration: none; transition: var(--transition-smooth);
+        }
+        .social-icon:hover { border-color: var(--primary-solar); color: var(--primary-solar); }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMATIONS KEYFRAMES --- */
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 40px rgba(255,215,0,0.4); } 100% { transform: scale(1.05); box-shadow: 0 0 70px rgba(255,215,0,0.7); } }
+        @keyframes float-ray {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(120px) scale(0.3); opacity: 0; }
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-subtitle { margin: 0 auto 40px auto; }
+            .hero-illustration { height: 350px; }
+            .dashboard-container, .calc-container { grid-template-columns: 1fr; }
+            .timeline::before { left: 40px; }
+            .timeline-item { width: 100%; text-align: left !important; padding-left: 80px; }
+            .timeline-dot { left: 32px !important; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed; top: 73px; left: -100%; width: 100%; height: calc(100vh - 73px);
+                background: var(--bg-deep-navy); flex-direction: column; align-items: center;
+                padding-top: 50px; transition: var(--transition-smooth);
+            }
+            .nav-menu.active { left: 0; }
+            .nav-toggle { display: flex; }
+            .hero-title { font-size: 2.6rem; }
+            .section-title { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">⚡ Solar<span>App</span></a>
+            <button class="nav-toggle" id="menuToggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#calculator" class="nav-link">Calculator</a></li>
+                <li><a href="#process" class="nav-link">Process</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <h1 class="hero-title">Power Your Future<br>With <span>Solar Energy</span></h1>
+                <p class="hero-subtitle">Experience full energy independence with our smart, beautifully engineered renewable infrastructure ecosystem built for the next century.</p>
+                <div class="hero-btns">
+                    <a href="#calculator" class="btn btn-primary">Get Started</a>
+                    <a href="#features" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-illustration">
+                <div class="solar-system">
+                    <div class="sun"></div>
+                    <div class="orbit-ring orbit-1">
+                        <div class="panel-node"></div>
+                    </div>
+                    <div class="orbit-ring orbit-2">
+                        <div class="panel-node" style="top:auto; bottom:-15px; transform:rotate(200deg);"></div>
+                    </div>
+                    <!-- Decorative falling nodes simulating photon flows -->
+                    <div class="ray-particle" style="top:20%; left:30%; animation-delay:0s;"></div>
+                    <div class="ray-particle" style="top:15%; left:70%; animation-delay:1s;"></div>
+                    <div class="ray-particle" style="top:40%; left:80%; animation-delay:0.5s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. FEATURES SECTION -->
+    <section id="features" class="reveal">
+        <h2 class="section-title">Engineered to <span>Perform</span></h2>
+        <div class="features-grid">
+            <div class="glass-card feature-card">
+                <div class="icon-box">📊</div>
+                <h3>Solar Usage Tracking</h3>
+                <p>Monitor localized real-time structural performance analytics dynamically compiled across custom chronological increments.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="icon-box">💰</div>
+                <h3>Energy Savings</h3>
+                <p>Observe financial optimizations systematically categorized relative to conventional grid overhead dependencies.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="icon-box">🔋</div>
+                <h3>Battery Monitoring</h3>
+                <p>Track chemical power cell reserves dynamically alongside localized discharge velocity maps seamlessly.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="icon-box">🧠</div>
+                <h3>Smart Analytics</h3>
+                <p>Predictive consumption profiles proactively suggest internal routing changes to prevent reserve degradation.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="icon-box">🌿</div>
+                <h3>Eco Friendly Reports</h3>
+                <p>Isolate structural carbon avoidance parameters translated instantly into clear metrics you can easily share.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="icon-box">🖥️</div>
+                <h3>Real-Time Dashboard</h3>
+                <p>An completely integrated graphical layout providing immediate insight into overall energy health metrics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ENERGY DASHBOARD SECTION -->
+    <section id="dashboard" class="reveal">
+        <h2 class="section-title">Live <span>Performance</span></h2>
+        <div class="glass-card dashboard-container">
+            <div class="db-main-grid">
+                <div class="db-card">
+                    <div class="db-card-header">Generation Efficiency</div>
+                    <div class="db-value" id="effValue">0%</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="effBar"></div>
+                    </div>
+                </div>
+                <div class="db-card">
+                    <div class="db-card-header">Storage Cell Level</div>
+                    <div class="db-value" id="batValue">0%</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="batBar" style="background: var(--accent-green);"></div>
+                    </div>
+                </div>
+                <div class="db-card">
+                    <div class="db-card-header">Yield Today</div>
+                    <div class="db-value"><span id="yieldValue">0.0</span> kWh</div>
+                </div>
+                <div class="db-card">
+                    <div class="db-card-header">Compounded Savings</div>
+                    <div class="db-value" style="color: var(--accent-green);">$<span id="saveValue">0</span></div>
+                </div>
+            </div>
+            <div class="chart-side">
+                <div class="circle-chart">
+                    <div class="circle-chart-content">
+                        <h4 style="font-size: 1.8rem; font-weight:700;">78%</h4>
+                        <p style="font-size:0.75rem; color: var(--text-muted); text-transform:uppercase;">Autonomy</p>
+                    </div>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item"><span class="legend-dot" style="background:var(--primary-solar);"></span> Solar</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:rgba(255,255,255,0.1);"></span> Grid</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SOLAR CALCULATOR SECTION -->
+    <section id="calculator" class="reveal">
+        <h2 class="section-title">Instant <span>Estimation</span></h2>
+        <div class="glass-card calc-container">
+            <div class="calc-form">
+                <div class="form-group">
+                    <label for="billInput">Current Monthly Bill ($)</label>
+                    <input type="number" id="billInput" value="150">
+                </div>
+                <div class="form-group">
+                    <label for="sunInput">Daily Sunlight Hours</label>
+                    <input type="number" id="sunInput" value="5" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="roofInput">Available Roof Footprint (sq ft)</label>
+                    <input type="number" id="roofInput" value="400">
+                </div>
+            </div>
+            <div class="calc-results">
+                <div class="result-card">
+                    <p>System Size Needed</p>
+                    <h3 id="resSize">0.0 kW</h3>
+                </div>
+                <div class="result-card">
+                    <p>Est. Monthly Savings</p>
+                    <h3 id="resMonthly">$0</h3>
+                </div>
+                <div class="result-card">
+                    <p>Est. Annual Savings</p>
+                    <h3 id="resAnnual">$0</h3>
+                </div>
+                <div class="result-card">
+                    <p>Annual CO₂ Reduced</p>
+                    <h3 id="resCarbon" style="color: var(--accent-green);">0.0 Tons</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BENEFITS SECTION -->
+    <section id="benefits" class="reveal">
+        <h2 class="section-title">Why Transition <span>Now</span>?</h2>
+        <div class="benefits-grid">
+            <div class="glass-card benefit-card">
+                <div class="b-icon">📉</div>
+                <h4>Lower Bills</h4>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:10px;">Slash monthly overhead expenses immediately.</p>
+            </div>
+            <div class="glass-card benefit-card">
+                <div class="b-icon">🌱</div>
+                <h4>Green Energy</h4>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:10px;">Zero operational pollutants or tracking damage.</p>
+            </div>
+            <div class="glass-card benefit-card">
+                <div class="b-icon">🛡️</div>
+                <h4>Energy Independence</h4>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:10px;">Decouple safely from volatile grid configurations.</p>
+            </div>
+            <div class="glass-card benefit-card">
+                <div class="b-icon">📱</div>
+                <h4>Smart Monitoring</h4>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:10px;">Immediate oversight right inside your pocket.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INSTALLATION PROCESS SECTION -->
+    <section id="process" class="reveal">
+        <h2 class="section-title">Deployment <span>Pipeline</span></h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="glass-card">
+                    <div class="timeline-step">Step 01</div>
+                    <h3 style="margin-bottom:10px;">Consultation</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">We process architectural energy metrics and configure structural baselines tailored to your lifestyle goals.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="glass-card">
+                    <div class="timeline-step">Step 02</div>
+                    <h3 style="margin-bottom:10px;">Site Inspection</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Engineers perform high-accuracy structural topology scans and local radiant flux vector computations to optimize placement.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="glass-card">
+                    <div class="timeline-step">Step 03</div>
+                    <h3 style="margin-bottom:10px;">Installation</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Premium architectural photovoltaic components are permanently anchored and hardwired cleanly by certified technicians.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="glass-card">
+                    <div class="timeline-step">Step 04</div>
+                    <h3 style="margin-bottom:10px;">Activation</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Secure initialization protocols run safely alongside direct validation checks with municipal utility operators.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TESTIMONIALS SECTION -->
+    <section id="testimonials" class="reveal">
+        <h2 class="section-title">Trusted Internationally</h2>
+        <div class="testimonials-grid">
+            <div class="glass-card testimonial-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p style="font-style:italic; color:var(--text-muted);">"Transitioning our assembly hubs to this tracking framework reduced ecosystem operational overhead by nearly 42% in ninety days."</p>
+                </div>
+                <div class="client-info">
+                    <div class="avatar" style="background:#059669;">ER</div>
+                    <div>
+                        <h4 style="font-size:0.95rem;">Elena Rostova</h4>
+                        <p style="font-size:0.8rem; color:var(--text-muted);">Infrastructure Lead</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card testimonial-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p style="font-style:italic; color:var(--text-muted);">"The localized analytics platform provides beautiful transparency. We always know exactly where our storage capacity balances sit."</p>
+                </div>
+                <div class="client-info">
+                    <div class="avatar" style="background:#7c3aed;">JM</div>
+                    <div>
+                        <h4 style="font-size:0.95rem;">Marcus Vance</h4>
+                        <p style="font-size:0.8rem; color:var(--text-muted);">Residential Owner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ SECTION -->
+    <section id="faq" class="reveal">
+        <h2 class="section-title">Common <span>Inquiries</span></h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <h3>How long do modern photovoltaic arrays last?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-body">
+                    <p>Premium modules carry rigorous engineering validations ensuring performance remains above 85% efficiency ceilings across a standard 25-to-30-year active deployment window.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <h3>What happens during prolonged local overcast periods?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-body">
+                    <p>Integrated solid-state secondary batteries automatically mitigate intermittent conversion anomalies by systematically modulating core energy distribution lines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACT SECTION -->
+    <section id="contact" class="reveal">
+        <h2 class="section-title">Initiate <span>Transition</span></h2>
+        <div class="glass-card contact-container">
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Transmission simulated successfully.');">
+                <div class="form-group">
+                    <label>Identity / Organization</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Secure Communication Routing</label>
+                    <input type="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Project Parameters Description</label>
+                    <textarea placeholder="Describe your structural configuration or clean energy intent..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self: flex-start; border:none;">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">⚡ Solar<span>App</span></a>
+                <p>Architecting resilient clean energy computational control structures to assist global infrastructural evolution.</p>
+                <div class="social-box">
+                    <a href="#" class="social-icon">𝕏</a>
+                    <a href="#" class="social-icon">Linked</a>
+                    <a href="#" class="social-icon">Insta</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Ecosystem</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#dashboard">Live Dashboard</a></li>
+                    <li><a href="#calculator">Solar Calc</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#process">Deployment Pipeline</a></li>
+                    <li><a href="#contact">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Solar Energy App Ecosystem. All rights reserved globally.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // --- MOBILE MENU INTERACTION ---
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                // Optional simple accessibility/visual state animation tweak
+                const spans = menuToggle.querySelectorAll('span');
+                spans[0].style.transform = navMenu.classList.contains('active') ? 'rotate(45deg) translate(6px, 5px)' : 'none';
+                spans[1].style.opacity = navMenu.classList.contains('active') ? '0' : '1';
+                spans[2].style.transform = navMenu.classList.contains('active') ? 'rotate(-45deg) translate(6px, -5px)' : 'none';
+            });
+
+            // Close mobile menu on nav link selection
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    document.querySelectorAll('span').forEach(s => s.style.transform = 'none');
+                    document.querySelectorAll('span').forEach(s => s.style.opacity = '1');
+                });
+            });
+
+            // --- REVEAL-ON-SCROLL FRAMEWORK ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // Active navigation link parsing based on scroll visibility
+                        sections.forEach(sec => {
+                            if(entry.target === sec) {
+                                navLinks.forEach(link => {
+                                    link.classList.remove('active');
+                                    if(link.getAttribute('href').substring(1) === sec.id) {
+                                        link.classList.add('active');
+                                    }
+                                });
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealElements.forEach(el => scrollObserver.observe(el));
+            sections.forEach(sec => scrollObserver.observe(sec));
+
+            // --- FAKE INTERACTIVE DASHBOARD COMPUTATIONS ---
+            const effValue = document.getElementById('effValue');
+            const effBar = document.getElementById('effBar');
+            const batValue = document.getElementById('batValue');
+            const batBar = document.getElementById('batBar');
+            const yieldValue = document.getElementById('yieldValue');
+            const saveValue = document.getElementById('saveValue');
+
+            function initializeDashboard() {
+                // Smooth load effect simulations
+                setTimeout(() => {
+                    effValue.innerText = "92.4%";
+                    effBar.style.width = "92.4%";
+                    batValue.innerText = "84.0%";
+                    batBar.style.width = "84.0%";
+                }, 400);
+
+                // Live background counter simulation values
+                let baseYield = 42.8;
+                let baseSavings = 1420;
+
+                setInterval(() => {
+                    // Slight floating fluctuations to simulate physical telemetry streams
+                    let deltaYield = (Math.random() * 0.05);
+                    baseYield += deltaYield;
+                    yieldValue.innerText = baseYield.toFixed(2);
+
+                    if(Math.random() > 0.8) {
+                        baseSavings += 1;
+                        saveValue.innerText = baseSavings;
+                    }
+                }, 2500);
+            }
+            initializeDashboard();
+
+            // --- REAL-TIME SOLAR COMPUTATION CALCULATOR ---
+            const billInput = document.getElementById('billInput');
+            const sunInput = document.getElementById('sunInput');
+            const roofInput = document.getElementById('roofInput');
+
+            const resSize = document.getElementById('resSize');
+            const resMonthly = document.getElementById('resMonthly');
+            const resAnnual = document.getElementById('resAnnual');
+            const resCarbon = document.getElementById('resCarbon');
+
+            function calculateSolarMetrics() {
+                const bill = parseFloat(billInput.value) || 0;
+                const sunHours = parseFloat(sunInput.value) || 0;
+                const roof = parseFloat(roofInput.value) || 0;
+
+                // Technical sizing & conversion estimation logic equations
+                const estimatedKwhPerMonth = bill / 0.15; 
+                const targetSizeKw = (estimatedKwhPerMonth / 30) / sunHours;
+                
+                // Roof capability caps
+                const maxSystemSizeByRoof = roof / 100; 
+                const actualSystemSize = Math.min(targetSizeKw, maxSystemSizeByRoof);
+
+                const monthlySavingsPercentage = (actualSystemSize / targetSizeKw) * 0.95; 
+                const actualMonthlySavings = bill * Math.min(monthlySavingsPercentage, 0.98);
+                const actualAnnualSavings = actualMonthlySavings * 12;
+                const co2Reduction = (actualAnnualSavings * 0.8) / 1000; 
+
+                // Inject outputs safely inside structural DOM
+                resSize.innerText = `${actualSystemSize.toFixed(1)} kW`;
+                resMonthly.innerText = `$${Math.round(actualMonthlySavings)}`;
+                resAnnual.innerText = `$${Math.round(actualAnnualSavings)}`;
+                resCarbon.innerText = `${co2Reduction.toFixed(1)} Tons`;
+            }
+
+            // Bind reactive state events to form components
+            [billInput, sunInput, roofInput].forEach(input => {
+                input.addEventListener('input', calculateSolarMetrics);
+            });
+            calculateSolarMetrics(); // Primary calculation baseline
+
+            // --- FAQ ACCORDION PATTERN ---
+            document.querySelectorAll('.faq-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.parentElement;
+                    const body = item.querySelector('.faq-body');
+                    
+                    if(item.classList.contains('open')) {
+                        body.style.maxHeight = '0';
+                        item.classList.remove('open');
+                    } else {
+                        // Close other active panels smoothly
+                        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+                            openItem.querySelector('.faq-body').style.maxHeight = '0';
+                            openItem.classList.remove('open');
+                        });
+                        body.style.maxHeight = body.scrollHeight + 'px';
+                        item.classList.add('open');
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
